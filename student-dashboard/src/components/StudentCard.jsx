@@ -1,40 +1,67 @@
 
-
 function StudentCard({ student, onDelete, onEdit, canManage }) {
-  return (
-    <div className="student-card">
+  const initial = student.name?.charAt(0).toUpperCase() || "?";
 
-      <div className="avatar">
-        {student.name.charAt(0)}
+  return (
+    <article className="student-card premium-student-card">
+
+      <div className="student-card-top">
+        <div className="avatar premium-avatar">
+          {initial}
+        </div>
+
+        <span className="student-badge">STUDENT</span>
       </div>
 
-      <h3>{student.name}</h3>
+      <div className="student-info">
+        <h3>{student.name}</h3>
 
-      <p>ID: {student.id}</p>
-      <p>Department: {student.department}</p>
-      <p>Email: {student.email}</p>
+        <p className="student-id">
+          Student ID: #{student.id}
+        </p>
+      </div>
+
+      <div className="student-details">
+        <div className="detail-row">
+          <span className="detail-icon">▤</span>
+          <div>
+            <small>Department</small>
+            <p>{student.department}</p>
+          </div>
+        </div>
+
+        <div className="detail-row">
+          <span className="detail-icon">✉</span>
+          <div>
+            <small>Email Address</small>
+            <p className="student-email">{student.email}</p>
+          </div>
+        </div>
+      </div>
 
       {canManage && (
-        <>
+        <div className="student-actions">
           <button
-            className="edit-btn"
+            className="edit-btn premium-edit-btn"
             onClick={() => onEdit(student)}
           >
-            Edit Student
+            Edit
           </button>
 
           <button
-            className="delete-btn"
+            className="delete-btn premium-delete-btn"
             onClick={() => onDelete(student.id)}
           >
-            Delete Student
+            Delete
           </button>
-        </>
+        </div>
       )}
 
-    </div>
+    </article>
   );
 }
 
 export default StudentCard;
+
+
 
