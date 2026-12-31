@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import StudentCard from "./StudentCard";
 
-const API_URL = "http://localhost:3000/students";
+const API_URL = "https://students-dashboard-jriy.onrender.com/students";
 
 function Dashboard({ canManage, accessToken }) {
   const [students, setStudents] = useState([]);

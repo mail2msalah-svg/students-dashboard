@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://students-dashboard-jriy.onrender.com";
 
 export default function PDFChat() {
   const [file, setFile] = useState(null);
